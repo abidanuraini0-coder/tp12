@@ -1,22 +1,21 @@
-Character Manager Sprint #5
-Layout, UI Responsif & Analisis MVC
 
-<img width="528" height="370" alt="image" src="https://github.com/user-attachments/assets/1080ec67-9d35-4fbc-b808-6515ff83fe08" />
+<img width="1105" height="806" alt="Screenshot 2026-10-21 002629" src="https://github.com/user-attachments/assets/361cba9b-c2e7-437f-988b-a8e475d32ad8" />
+<img width="1101" height="943" alt="Screenshot 2026-10-21 004121" src="https://github.com/user-attachments/assets/3315b318-c26c-4240-b9cf-032b43ecc193" />
 
 
-<img width="725" height="826" alt="Screenshot 2026-11-03 211129" src="https://github.com/user-attachments/assets/adb4f1d1-74de-443f-990a-9059a7905058" />
-<img width="1117" height="602" alt="Screenshot 2026-11-03 212138" src="https://github.com/user-attachments/assets/9279e1ab-3cd6-4b3d-87d7-02d8eb431225" />
-<img width="1878" height="802" alt="Screenshot 2026-11-03 211936" src="https://github.com/user-attachments/assets/cd6e1116-8163-40db-9a61-521d0912de90" />
+<img width="1430" height="782" alt="image" src="https://github.com/user-attachments/assets/68bc8ea0-8878-44fb-98b7-03c0de56b72a" />
+<img width="1292" height="932" alt="Screenshot 2026-11-03 144016" src="https://github.com/user-attachments/assets/170b8205-e907-423f-98f8-a295fbf50cb7" />
+ 
 
-Struktur Panel Bersarang
- Aplikasi CharacterManager menggunakan beberapa JPanel yang disusun secara bertingkat agar tampilan lebih terorganisir. Panel utama menggunakan BorderLayout untuk membagi tampilan menjadi empat bagian, 
-yaitu header di NORTH, daftar karakter di CENTER, legenda role di EAST, dan status bar di SOUTH. Pada bagian header terdapat panel tambahan untuk menampilkan judul aplikasi, jumlah karakter, serta statistik rata-rata level, 
-sedangkan daftar karakter ditempatkan dalam JPanel yang dibungkus oleh JScrollPane agar dapat di-scroll. Struktur panel bersarang ini membuat setiap bagian memiliki fungsi masing-masing sehingga tampilan lebih rapi dan mudah disesuaikan ketika ukuran jendela berubah.
 
-Alasan Pemilihan Panel Tambahan dan Layout yang Ditolak
-  Panel tambahan yang saya pilih adalah panel statistik yang menampilkan jumlah karakter dan rata-rata level karakter. Panel ini dibuat agar pengguna dapat melihat informasi penting mengenai seluruh karakter tanpa harus menghitungnya secara manual.
-Saya menggunakan `GridLayout(1, 2, 12, 0)` karena layout ini dapat menyusun dua informasi secara berdampingan dengan ukuran yang rapi dan konsisten. 
-Layout alternatif yang tidak saya pilih adalah `FlowLayout`, karena posisi komponen dapat menyesuaikan ruang yang tersedia sehingga susunan informasi kurang konsisten ketika ukuran jendela berubah. 
-Oleh karena itu, GridLayout lebih sesuai untuk panel statistik yang memiliki dua informasi utama.
+1.Mengapa Warna Disimpan di AppTheme?
 
-https://docs.google.com/document/d/1yAu_Nk9J4WQQY0r91mKeXa9SgXq3VR4turJsMSH1nkA/edit?usp=sharing
+jwb:Warna disimpan di AppTheme karena warna merupakan bagian dari tampilan aplikasi, bukan data utama karakter. Jika warna diletakkan di class Character, class model akan bergantung pada kebutuhan visual antarmuka. Dengan memusatkan warna di AppTheme, perubahan tema dapat dilakukan di satu tempat tanpa mengubah class Character. Pemisahan ini membuat kode lebih terstruktur, mudah dirawat, dan sesuai dengan pemisahan tanggung jawab antara layer Model dan View
+
+2.Dua Properti Tambahan dan Alasannya
+
+1.HitPoints (HP): Digunakan untuk menyimpan jumlah darah karakter sehingga kondisi karakter dapat diketahui. Jika HP mencapai nol, karakter dapat dianggap kalah atau tidak dapat melanjutkan pertarungan.
+
+2.Mana: Digunakan untuk menyimpan energi sihir karakter, khususnya role MAGE. Properti ini membantu membedakan kebutuhan karakter penyihir dari role lain dan dapat digunakan untuk mengembangkan fitur kemampuan sihir pada tahap berikutnya.
+
+https://docs.google.com/document/d/1Ae24Qe-mdm-QX66V7TuVpmcLjVM-nJauDNHYF5Ktllc/edit?usp=sharing
